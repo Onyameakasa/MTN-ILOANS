@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTN Circle Phones - iPhone Loan Program</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #FFD600 0%, #FFC400 100%);
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #003DA5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            font-size: 24px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #003DA5;
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #FFD600;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Category Sections */
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            font-size: 28px;
+            color: #003DA5;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title span {
+            font-size: 32px;
+        }
+
+        /* Phone Grid */
+        .phone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .phone-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .phone-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .phone-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #FFD600 0%, #003DA5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+        }
+
+        .phone-info {
+            padding: 25px;
+        }
+
+        .phone-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #003DA5;
+            margin-bottom: 8px;
+        }
+
+        .phone-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .price-section {
+            background: #FFF9E6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .price-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFD600;
+        }
+
+        .half-payment {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #E0E0E0;
+        }
+
+        .half-payment-amount {
+            font-size: 20px;
+            font-weight: bold;
+            color: #003DA5;
+            margin-top: 5px;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #FFD600 0%, #FFC400 100%);
+            color: #003DA5;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 214, 0, 0.3);
+        }
+
+        .apply-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(255, 214, 0, 0.4);
+        }
+
+        .apply-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #003DA5 0%, #0052CC 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%);
+            border-left: 4px solid #FFD600;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .info-box h3 {
+            color: #003DA5;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .phone-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #FFD600;
+            margin: 0 4px;
+            animation: loading 1.4s infinite;
+        }
+
+        .loading:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes loading {
+            0%, 80%, 100% { opacity: 0.3; }
+            40% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span>📱</span>
+                <div>
+                    <div style="font-size: 20px;">MTN + Circle Phones</div>
+                    <div class="tagline">iPhone Loan Program</div>
+                </div>
+            </div>
+            <div style="color: #003DA5; font-weight: bold;">Step 1 of 5: Browse Phones</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Premium iPhone & Phone Loans</h1>
+            <p>Choose your device and apply for an instant loan with MTN + Circle Phones</p>
+            <p style="font-size: 14px; color: #999;">Get half payment now, pay the rest after pickup</p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h3>✨ How It Works</h3>
+            <p>
+                1️⃣ Choose a phone • 2️⃣ Fill application • 3️⃣ Verify identity • 
+                4️⃣ Get cash approval • 5️⃣ Pick up your phone
+            </p>
+        </div>
+
+        <!-- iPhone Models -->
+        <div class="category">
+            <div class="category-title">
+                <span>🍎</span>
+                <span>iPhone Models</span>
+            </div>
+            <div class="phone-grid">
+                <!-- iPhone 15 Pro -->
+                <div class="phone-card" onclick="goToApplication('iPhone 15 Pro', 5999)">
+                    <div class="phone-image">📱</div>
+                    <div class="phone-info">
+                        <div class="phone-name">iPhone 15 Pro</div>
+                        <div class="phone-description">Latest iPhone with A17 Pro chip</div>
+                        <div class="price-section">
+                            <div class="price-label">Full Price</div>
+                            <div class="price">GHS 5,999.00</div>
+                            <div class="half-payment">
+                                Half Payment (Cash Out)
+                                <div class="half-payment-amount">GHS 2,999.50</div>
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="goBack()">← Back</button>
+                    </div>
+                </div>
+
+                <!-- iPhone 15 -->
+                <div class="phone-card" onclick="goToApplication('iPhone 15', 4999)">
+                    <div class="phone-image">📱</div>
+                    <div class="phone-info">
+                        <div class="phone-name">iPhone 15</div>
+                        <div class="phone-description">iPhone 15 with A16 Bionic</div>
+                        <div class="price-section">
+                            <div class="price-label">Full Price</div>
+                            <div class="price">GHS 4,999.00</div>
+                            <div class="half-payment">
+                                Half Payment (Cash Out)
+                                <div class="half-payment-amount">GHS 2,499.50</div>
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="goBack()">← Back</button>
+                    </div>
+                </div>
+
+                <!-- iPhone 14 -->
+                <div class="phone-card" onclick="goToApplication('iPhone 14', 3999)">
+                    <div class="phone-image">📱</div>
+                    <div class="phone-info">
+                        <div class="phone-name">iPhone 14</div>
+                        <div class="phone-description">iPhone 14 with A15 Bionic</div>
+                        <div class="price-section">
+                            <div class="price-label">Full Price</div>
+                            <div class="price">GHS 3,999.00</div>
+                            <div class="half-payment">
+                                Half Payment (Cash Out)
+                                <div class="half-payment-amount">GHS 1,999.50</div>
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="goBack()">← Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Samsung Models -->
+        <div class="category">
+            <div class="category-title">
+                <span>📱</span>
+                <span>Samsung Galaxy</span>
+            </div>
+            <div class="phone-grid">
+                <!-- Galaxy S24 -->
+                <div class="phone-card" onclick="goToApplication('Samsung Galaxy S24', 2999)">
+                    <div class="phone-image">📱</div>
+                    <div class="phone-info">
+                        <div class="phone-name">Galaxy S24</div>
+                        <div class="phone-description">Latest Samsung flagship</div>
+                        <div class="price-section">
+                            <div class="price-label">Full Price</div>
+                            <div class="price">GHS 2,999.00</div>
+                            <div class="half-payment">
+                                Half Payment (Cash Out)
+                                <div class="half-payment-amount">GHS 1,499.50</div>
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="goBack()">← Back</button>
+                    </div>
+                </div>
+
+                <!-- Galaxy A54 -->
+                <div class="phone-card" onclick="goToApplication('Samsung Galaxy A54', 1499)">
+                    <div class="phone-image">📱</div>
+                    <div class="phone-info">
+                        <div class="phone-name">Galaxy A54</div>
+                        <div class="phone-description">Mid-range Samsung phone</div>
+                        <div class="price-section">
+                            <div class="price-label">Full Price</div>
+                            <div class="price">GHS 1,499.00</div>
+                            <div class="half-payment">
+                                Half Payment (Cash Out)
+                                <div class="half-payment-amount">GHS 749.50</div>
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="goBack()">← Back</button>
+                    </div>
+                </div>
+
+                <!-- Galaxy A14 -->
+                <div class="phone-card" onclick="goToApplication('Samsung Galaxy A14', 1499)">
+                    <div class="phone-image">📱</div>
+                    <div class="phone-info">
+                        <div class="phone-name">Galaxy A14</div>
+                        <div class="phone-description">Budget-friendly Samsung</div>
+                        <div class="price-section">
+                            <div class="price-label">Full Price</div>
+                            <div class="price">GHS 1,499.00</div>
+                            <div class="half-payment">
+                                Half Payment (Cash Out)
+                                <div class="half-payment-amount">GHS 749.50</div>
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="goBack()">← Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Phones -->
+        <div class="category">
+            <div class="category-title">
+                <span>💰</span>
+                <span>Budget Friendly</span>
+            </div>
+            <div class="phone-grid">
+                <!-- Tecno Spark 20 -->
+                <div class="phone-card" onclick="goToApplication('Tecno Spark 20', 899)">
+                    <div class="phone-image">📱</div>
+                    <div class="phone-info">
+                        <div class="phone-name">Tecno Spark 20</div>
+                        <div class="phone-description">Affordable Tecno phone</div>
+                        <div class="price-section">
+                            <div class="price-label">Full Price</div>
+                            <div class="price">GHS 899.00</div>
+                            <div class="half-payment">
+                                Half Payment (Cash Out)
+                                <div class="half-payment-amount">GHS 449.50</div>
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="goBack()">← Back</button>
+                    </div>
+                </div>
+
+                <!-- Infinix Hot 30 -->
+                <div class="phone-card" onclick="goToApplication('Infinix Hot 30', 799)">
+                    <div class="phone-image">📱</div>
+                    <div class="phone-info">
+                        <div class="phone-name">Infinix Hot 30</div>
+                        <div class="phone-description">Budget Infinix option</div>
+                        <div class="price-section">
+                            <div class="price-label">Full Price</div>
+                            <div class="price">GHS 799.00</div>
+                            <div class="half-payment">
+                                Half Payment (Cash Out)
+                                <div class="half-payment-amount">GHS 399.50</div>
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="goBack()">← Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span>📱</span>
+                <span>MTN + Circle Phones</span>
+            </div>
+            <div class="footer-text">
+                <p>Get your dream phone today with instant loan approval</p>
+                <p style="margin-top: 10px; font-size: 12px;">© 2026 MTN Circle Phones. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function goToApplication(phoneName, price) {
+            // Store phone info in session storage
+            sessionStorage.setItem('selectedPhone', JSON.stringify({
+                name: phoneName,
+                price: price,
+                halfPayment: (price / 2).toFixed(2)
+            }));
+            
+            // Navigate to application form
+            window.location.href = '2-application-form.html';
+        }
+
+        function goBack() {
+            // Go back to previous page
+            window.history.back();
+        }
+    </script>
+</body>
+</html>
